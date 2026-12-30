@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3 giorni a Bangkok</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0f5c5a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Bangkok">
+</head>
+<body data-view="list">
+<div id="lock"><form id="lockForm"><h2>Itinerario privato</h2><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required><button class="primary">Apri</button><p id="lockMsg" role="alert"></p></form></div>
+<header>
+  <div class="brand"><h1>Bangkok, 3 giorni</h1><p id="sub"></p></div>
+  <nav id="views" aria-label="Sezioni">
+    <button data-v="list"><span>📋</span>Itinerario</button>
+    <button data-v="map"><span>🗺️</span>Mappa</button>
+    <button data-v="budget"><span>💰</span>Budget</button>
+  </nav>
+  <div id="days" aria-label="Giorni"></div>
+</header>
+<main>
+  <section id="listPane">
+    <div class="hero"><h2 id="dayTitle"></h2><p id="daySub"></p><progress id="prog" aria-label="Tappe completate"></progress><small id="count"></small></div>
+    <ol id="timeline"></ol>
+  </section>
+  <section id="mapPane" aria-label="Mappa">
+    <div class="mapbar"><label><input type="checkbox" id="all"> Tutti i giorni</label><button id="airport">Mostra aeroporto</button><small id="mapMsg" role="status"></small></div>
+    <div id="map"></div>
+  </section>
+  <section id="budgetPane">
+    <div class="box">
+      <h2>Cambio</h2>
+      <div class="row"><label>Euro €<input id="eur" inputmode="decimal" placeholder="0"></label><label>Baht ฿<input id="thb" inputmode="decimal" placeholder="0"></label></div>
+      <label>Baht per 1 € (indicativo, 28/12/2026)<input id="rate" inputmode="decimal"></label>
+    </div>
+    <div class="box">
+      <h2>Spese</h2>
+      <div class="row"><label>Giorno<select id="day"><option value="0">Giorno 1</option><option value="1">Giorno 2</option><option value="2">Giorno 3</option></select></label><label>Valuta<select id="cur"><option value="THB">Baht ฿</option><option value="EUR">Euro €</option></select></label></div>
+      <div class="row"><label>Cosa<input id="what" placeholder="es. taxi"></label><label>Importo<input id="amt" inputmode="decimal"></label></div>
+      <button id="add" class="primary">Aggiungi spesa</button>
+      <p id="err" role="alert"></p>
+      <p id="totals"></p>
+      <div id="list"></div>
+    </div>
+  </section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="config.js"></script>
+<script src="data.enc.js"></script>
+<script src="unlock.js"></script>
+</body>
+</html>
